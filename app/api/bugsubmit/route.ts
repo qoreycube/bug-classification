@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import sharp from "sharp";
-
+import { getApiBaseUrl } from "@/lib/apiBaseUrl";
 // Store upload timestamps per IP
 type BugUploadRateLimiterGlobal = typeof globalThis & {
   __bugUploadRateLimiter?: Map<string, number[]>;
@@ -69,7 +69,7 @@ if (image && image instanceof File) {
   proxyFormData.append("image", image);
 
   try {
-    const proxyRes = await fetch("http://qorey.webredirect.org:9001/predict", {
+    const proxyRes = await fetch(getApiBaseUrl(request), {
       method: "POST",
       body: proxyFormData,
     });
